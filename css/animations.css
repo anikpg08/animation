@@ -1,0 +1,15 @@
+/* Decorative CSS animations (the film itself is driven frame by frame from JS so it can be paused and scrubbed). */
+@keyframes pulse { 0%, 100% { box-shadow: 0 8px 30px rgba(243,160,100,.35); transform: scale(1); } 50% { box-shadow: 0 8px 44px rgba(243,160,100,.6); transform: scale(1.03); } }
+#startBtn { animation: pulse 2.6s ease-in-out infinite; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.start-inner > * { animation: riseIn 1s ease both; }
+.start-inner > *:nth-child(2) { animation-delay: .15s; }
+.start-inner > *:nth-child(3) { animation-delay: .3s; }
+.start-inner > *:nth-child(4) { animation-delay: .5s; }
+/* new chat bubbles pop in */
+@keyframes pop { from { transform: scale(.82); opacity: .2; } to { transform: none; opacity: 1; } }
+.phone .row.pop .bubble { animation: pop .35s cubic-bezier(.2,.9,.3,1.2) both; }
+.phone .row.out.pop .bubble { transform-origin: 100% 100%; }
+.phone .row.in.pop .bubble { transform-origin: 0 100%; }
+.phone .list { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+#player.still .phone .list, #player.still .phone .row.pop .bubble { transition: none; animation: none; }

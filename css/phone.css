@@ -1,0 +1,99 @@
+/* Phone frame + Messenger + WhatsApp interfaces (light mode, matching the screenshots). Designed at 390 x 800 px and scaled to fit. */
+.phone { position: absolute; left: 0; top: 0; width: 390px; height: 800px; transform-origin: 0 0; border-radius: 52px; background: #0e0e10;
+  padding: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 2px #3a3a40; font-family: Inter, system-ui, sans-serif; color: #050505; }
+.phone-notch { position: absolute; left: 50%; top: 22px; width: 110px; height: 30px; margin-left: -55px; background: #000; border-radius: 20px; z-index: 3; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.statusbar { height: 50px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 30px 0 36px; font-weight: 600; font-size: 15px; }
+.sb-icons { display: flex; gap: 5px; align-items: center; }
+.sb-icons i { display: block; background: #111; }
+.sb-icons .sig { width: 17px; height: 11px; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+.sb-icons .wifi { width: 15px; height: 11px; border-radius: 15px 15px 0 0; clip-path: polygon(50% 100%, 0 0, 100% 0); }
+.sb-icons .bat { width: 24px; height: 11px; border-radius: 3px; }
+.ico { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.chat-head { height: 60px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid #e6e6e6; }
+.chat-head .avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; }
+.chat-head .avatar svg, .mini-av svg { width: 100%; height: 100%; display: block; }
+.chat-head .who { flex: 1; min-width: 0; }
+.chat-head .name { font-weight: 700; font-size: 16px; font-family: Inter, 'Noto Sans Bengali', sans-serif; }
+.chat-head .sub { font-size: 12px; color: #65676b; }
+.head-icons { display: flex; gap: 16px; }
+.msgs { position: relative; flex: 1; overflow: hidden; }
+.list { position: absolute; left: 0; right: 0; top: 0; padding: 10px 0 8px; }
+.row { display: flex; align-items: flex-end; padding: 1px 10px; }
+.row.out { justify-content: flex-end; }
+.bubble { position: relative; max-width: 74%; padding: 8px 12px; font-size: 15.5px; line-height: 1.3; word-wrap: break-word; }
+.sep { text-align: center; padding: 12px 0 6px; font-size: 11.5px; color: #65676b; font-weight: 600; letter-spacing: .02em; }
+.react { position: absolute; right: -6px; bottom: -14px; background: #fff; border-radius: 99px; padding: 1px 4px; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.row:has(.react) { margin-bottom: 14px; }
+.composer { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px 26px; }
+.composer .input { flex: 1; min-height: 38px; border-radius: 20px; display: flex; align-items: center; padding: 6px 14px; font-size: 15.5px; overflow: hidden; white-space: nowrap; }
+.composer .ph { color: #8a8d91; }
+.composer .caret { display: inline-block; width: 2px; height: 20px; background: #0a7cff; margin-left: 1px; }
+.send { width: 36px; height: 36px; flex: none; position: relative; }
+.send .ico { position: absolute; inset: 6px; transition: opacity .15s; }
+.send .go { opacity: 0; }
+.send.active .go { opacity: 1; }
+.send.active .idle { opacity: 0; }
+
+/* ---------- Messenger ---------- */
+.app-messenger .chat-head { color: #0a7cff; }
+.app-messenger .chat-head .name { color: #050505; }
+.app-messenger .bubble { border-radius: 18px; }
+.app-messenger .row.in .bubble { background: #f0f0f2; }
+.app-messenger .row.out .bubble { background: linear-gradient(160deg, #a033ff 0%, #6d4bf5 45%, #0a7cff 100%); color: #fff; }
+.app-messenger .row.out + .row.out .bubble { border-top-right-radius: 5px; }
+.app-messenger .row.in + .row.in .bubble { border-top-left-radius: 5px; }
+.mini-av { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; margin-right: 8px; flex: none; }
+.mini-av.hidden { visibility: hidden; }
+.app-messenger .composer { color: #0a7cff; }
+.app-messenger .composer .input { background: #f0f0f2; }
+.app-messenger .send { color: #0a7cff; }
+.typing { display: flex; gap: 4px; padding: 12px 14px !important; background: #f0f0f2; border-radius: 18px; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: #8a8d91; display: block; }
+
+/* ---------- WhatsApp ---------- */
+.app-whatsapp .chat-head { background: #fff; color: #111b21; }
+.app-whatsapp .chat-head .sub { color: #667781; }
+.app-whatsapp .msgs { background: #efeae2; }
+.wa-doodle { position: absolute; inset: 0; opacity: .07;
+  background-image: radial-gradient(circle at 20% 30%, #000 1.5px, transparent 2px), radial-gradient(circle at 70% 60%, #000 1.5px, transparent 2px), radial-gradient(circle at 40% 80%, #000 1px, transparent 1.6px);
+  background-size: 46px 46px, 58px 58px, 34px 34px; }
+.app-whatsapp .sep span { display: inline-block; background: #fff; color: #54656f; padding: 5px 12px; border-radius: 8px; font-weight: 500; font-size: 12.5px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+.app-whatsapp .row { padding: 2px 14px; }
+.app-whatsapp .bubble { border-radius: 8px; box-shadow: 0 1px .5px rgba(11,20,26,.13); padding: 6px 8px 8px 9px; color: #111b21; }
+.app-whatsapp .row.in .bubble { background: #fff; }
+.app-whatsapp .row.out .bubble { background: #d9fdd3; }
+.app-whatsapp .row.in .bubble.first { border-top-left-radius: 0; }
+.app-whatsapp .row.out .bubble.first { border-top-right-radius: 0; }
+.app-whatsapp .row.in .bubble.first::before { content: ''; position: absolute; left: -8px; top: 0; border-top: 9px solid #fff; border-left: 9px solid transparent; }
+.app-whatsapp .row.out .bubble.first::before { content: ''; position: absolute; right: -8px; top: 0; border-top: 9px solid #d9fdd3; border-right: 9px solid transparent; }
+.app-whatsapp .row.first, .app-whatsapp .bubble.first { margin-top: 4px; }
+.app-whatsapp .txt { display: inline; }
+.meta { float: right; margin: 8px 0 -4px 10px; font-size: 11px; color: #667781; white-space: nowrap; }
+.ticks { margin-left: 3px; letter-spacing: -4px; color: #8696a0; font-size: 12px; }
+.ticks.read { color: #53bdeb; }
+.quote { background: rgba(11,20,26,.05); border-left: 4px solid; border-radius: 6px; padding: 5px 8px; margin: 0 0 5px; font-size: 13px; max-height: 4.4em; overflow: hidden; }
+.row.out .quote { background: rgba(11,80,40,.07); }
+.quote.q-you { border-color: #06cf9c; }
+.quote.q-you .q-who { color: #06cf9c; }
+.quote.q-them { border-color: #a5b337; }
+.quote.q-them .q-who { color: #8b9a1f; }
+.q-who { font-weight: 600; font-size: 12.5px; margin-bottom: 1px; }
+.q-text { color: #54656f; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.app-whatsapp .typing { background: #fff; border-radius: 8px; }
+.app-whatsapp .composer { background: #f0f2f5; padding-top: 10px; }
+.app-whatsapp .composer .input { background: #fff; border-radius: 22px; }
+.app-whatsapp .composer .caret { background: #00a884; }
+.app-whatsapp .send { background: #00a884; border-radius: 50%; color: #fff; }
+.app-whatsapp .send .ico { inset: 7px; width: 22px; height: 22px; }
+
+/* ---------- lock screen ---------- */
+.lock { position: absolute; inset: 0; z-index: 2; background: linear-gradient(160deg, #2b2346, #6a3a52 60%, #b8665a); color: #fff; text-align: center; padding-top: 90px; }
+.lk-date { font-size: 18px; font-weight: 500; opacity: .9; }
+.lk-time { font-size: 86px; font-weight: 600; letter-spacing: -2px; line-height: 1; margin-top: 4px; }
+.lock .notif { margin: 40px 14px 0; padding: 12px 14px; text-align: left; border-radius: 20px; background: rgba(245,245,248,.86); color: #111; opacity: 0; }
+.notif .n-head { display: flex; justify-content: space-between; font-size: 12.5px; color: #555; margin-bottom: 3px; }
+.notif .n-app::before { content: ''; display: inline-block; width: 15px; height: 15px; border-radius: 4px; margin-right: 6px; vertical-align: -3px; background: linear-gradient(160deg, #a033ff, #0a7cff); }
+.notif .n-app.whatsapp::before { background: #25d366; }
+.notif .n-title { font-weight: 700; font-size: 15px; font-family: Inter, 'Noto Sans Bengali', sans-serif; }
+.notif .n-body { font-size: 15px; }

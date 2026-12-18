@@ -1,0 +1,7 @@
+/* SVG character rendering. Shapes are rebuilt every frame by characterAnimation.js;
+ * these rules only set how they are drawn. */
+#stage { shape-rendering: geometricPrecision; }
+.character line { vector-effect: none; }
+.character .head path, .character .head ellipse, .character .head circle { vector-effect: non-scaling-stroke; }
+.character, .rear { pointer-events: none; }
+.env text { user-select: none; }
