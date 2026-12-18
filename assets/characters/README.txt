@@ -1,0 +1,1 @@
+The characters are not image files. They are drawn in code by js/characterAnimation.js (class Character for side and front views, class RearFigure for the Salah and Umrah scenes). This folder is the place for any extra character art you want to add later.
